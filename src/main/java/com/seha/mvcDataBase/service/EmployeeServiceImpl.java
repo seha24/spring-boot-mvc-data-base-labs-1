@@ -19,11 +19,19 @@ public class EmployeeServiceImpl implements EmployeeService{
         this.employeeRepository = employeeRepository;
     }
 
+/*
     @Override
     public List<Employee> findAll() {
         //delegate the call to the DAO
         return employeeRepository.findAll();
     }
+*/
+    @Override
+    public List<Employee> findAll() {
+        //delegate the call to the DAO
+        return employeeRepository.findAllByOrderByLastNameAsc();
+    }
+
 
     @Override
     public Employee findById(int id) {

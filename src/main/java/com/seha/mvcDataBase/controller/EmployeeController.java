@@ -27,7 +27,7 @@ public class EmployeeController {
 
         //get employees from db
         List<Employee> employeesList = employeeService.findAll();
-        //System.out.println(employeesList);
+        //  System.out.println(employeesList);
 
         //added it to the model
         model.addAttribute("aN_employeesList", employeesList);

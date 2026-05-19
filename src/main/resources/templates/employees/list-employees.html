@@ -10,11 +10,20 @@
               crossorigin="anonymous">
     </head>
 
+
+
+
     <body>
         <div class="container">
 
             <h3>employee directory</h3>
             <hr>
+
+            <!-- add a button-->
+            <a th:href="@{/employees/showFormForAdd}"
+               class="btn btn-primary btn-sm mb-3">
+                add employee
+            </a>
 
             <table class="table table-bordered table-striped" >
                 <thead class="table-dark">

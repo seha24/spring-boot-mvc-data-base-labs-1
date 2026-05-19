@@ -32,7 +32,7 @@ public class EmployeeController {
         //added it to the model
         model.addAttribute("aN_employeesList", employeesList);
 
-        return "list-employees";
+        return "employees/list-employees";
     }
 
 }

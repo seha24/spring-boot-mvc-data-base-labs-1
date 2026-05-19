@@ -4,10 +4,7 @@ import com.seha.mvcDataBase.entity.Employee;
 import com.seha.mvcDataBase.service.EmployeeService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -39,7 +36,7 @@ public class EmployeeController {
 
     //endpoint: /showFormForAdd
     @GetMapping("/showFormForAdd")
-    public String showForm(Model model){
+    public String showFormForAdd(Model model){
 
         //create model attribute to bind Form data
         model.addAttribute("aN_employee", new Employee());
@@ -47,8 +44,22 @@ public class EmployeeController {
         return "employees/employee-form";
     }
 
+    @GetMapping("/showFormForUpdate")
+    public String showFormForUpdate(@RequestParam("employeeId") int idReceived, Model model){
+        //get the employee saved in the db by id
+        Employee employee1 = employeeService.findById(idReceived);
 
-    //endpoint: /save   [Post]
+        //create model attribute to bind Form data to populate it
+        model.addAttribute("aN_employee", employee1);
+
+        //send the model to the view
+        return "employees/employee-form";
+    }
+
+
+
+
+        //endpoint: /save   [Post]
     @PostMapping("/save")
     public String saveEmployee(@ModelAttribute("aN_employee") Employee anEmployee){
 

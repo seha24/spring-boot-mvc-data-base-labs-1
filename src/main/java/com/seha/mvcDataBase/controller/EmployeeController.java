@@ -56,10 +56,7 @@ public class EmployeeController {
         return "employees/employee-form";
     }
 
-
-
-
-        //endpoint: /save   [Post]
+    //endpoint: /save   [Post]
     @PostMapping("/save")
     public String saveEmployee(@ModelAttribute("aN_employee") Employee anEmployee){
 
@@ -70,5 +67,14 @@ public class EmployeeController {
         return "redirect:/employees/list";
     }
 
+    //endpoint: /delete     [Get]
+    @GetMapping("/delete")
+    public String deleteEmployee(@RequestParam("employeeId") int idReceived) {
+
+        employeeService.deleteById(idReceived);
+
+        //redirect to employees/list endpoint
+        return "redirect:/employees/list";
+    }
 
 }

@@ -19,7 +19,9 @@
             <form action="#" th:action="@{/employees/save}" th:object="${aN_employee}" method="post">
 
                 <!-- add hidden form field to handle the update-->
-                <input type="text" th:field="*{id}" class="form-control mb-4 w-25" placeholder="id"/>
+                <!-- <input type="text" th:field="*{id}" class="form-control mb-4 w-25" placeholder="id"/> -->
+                <input type="hidden" th:field="*{id}" class="form-control mb-4 w-25" placeholder="id"/>
+
 
                 <input type="text" th:field="*{firstName}" class="form-control mb-4 w-25" placeholder="first name"/>
                 <input type="text" th:field="${aN_employee.lastName}" class="form-control mb-4 w-25" placeholder="last name"/>
